@@ -176,3 +176,7 @@
  - Add tests for lists of SpatialExperiment objects and with sample identifiers sample_id_x
  - Dispatching versus X and Y
  - Define an S4 results class
+ 
+# 1.1.1
+
+ - Fix bug with inverse link derivatives

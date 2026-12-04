@@ -58,7 +58,7 @@ getApproxVar <- function(predInfo, cen, x, link) {
     vec <- switch(link,
         "identity" = cen,
         "log"      = cen * x,
-        "inverse"  = cen / x^2
+        "inverse"  = cen * x^2
     )
     # u = B^T vec  (q x 1, q << N_grid)
     u <- crossprod(predInfo$basis, vec)

@@ -183,7 +183,7 @@ non-normal data, such as spatial transcriptomics and metabolomics data, this
 approach is usually preferable to the bivariate Moran's I, as this latter one
 fails to account for heteroskedasticity.
 ```{r fitgam}
-FamiliesVicari <- list("X" = mgcv::nb(), "Y" = Gamma(lin = "log"))
+FamiliesVicari <- list("X" = mgcv::nb(), "Y" = Gamma(link = "log"))
 gamRes <- sbivar(singleStx, singleMet, singleStxCoords, singleMetCoords,
     method = "GAMs", control = list("families" = FamiliesVicari)
 )

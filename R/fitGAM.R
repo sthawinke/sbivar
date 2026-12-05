@@ -38,7 +38,7 @@ fitGAM <- function(df, outcome, family = gaussian(), Gamm, correlation) {
     if (is(fit, "try-error") && family$family == "Gamma") {
         fit <- fitGAM(
             df = df, outcome = outcome, family = mgcv::nb(),
-            Gamm = !missing(correlation), correlation = correlation
+            Gamm = Gamm, correlation = correlation
         )
     }
     return(fit)

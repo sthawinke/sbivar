@@ -180,3 +180,4 @@
 # 1.1.1
 
  - Fix bug with inverse link derivatives
+ - Pass on fitGAM arguments when fit fails

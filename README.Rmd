@@ -9,11 +9,13 @@ knitr::opts_chunk$set(fig.height = 4.5, fig.width = 7.5)
 
 This repo provides code for performing bivariate association tests between different spatial modalities measured on the same or consecutive slices, possibly with disjoint coordinate sets. A common coordinate framework as obtained from alignment is considered given. An extensive description of the methods is available in our [preprint](https://www.biorxiv.org/content/10.64898/2026.06.19.732250v1).
 
-```{r install, eval = FALSE, echo = FALSE}
+The package can be installed from BioConductor as follows:
+
+```{r install, eval = FALSE}
 BiocManager::install("sbivar")
 ```
 
-The package can be installed from GitHub (with suggested packages through dependencies = TRUE) as follows:
+Alternatively, the latest devel version can be installed from GitHub (with suggested packages through dependencies = TRUE) as follows:
 
 ```{r installAndLoadGitHub, eval = FALSE}
 remotes::install_github("sthawinke/sbivar", build_vignettes = TRUE, dependencies = TRUE)

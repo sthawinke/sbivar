@@ -9,8 +9,14 @@ framework as obtained from alignment is considered given. An extensive
 description of the methods is available in our
 [preprint](https://www.biorxiv.org/content/10.64898/2026.06.19.732250v1).
 
-The package can be installed from GitHub (with suggested packages
-through dependencies = TRUE) as follows:
+The package can be installed from BioConductor as follows:
+
+``` r
+BiocManager::install("sbivar")
+```
+
+Alternatively, the latest devel version can be installed from GitHub
+(with suggested packages through dependencies = TRUE) as follows:
 
 ``` r
 remotes::install_github("sthawinke/sbivar", build_vignettes = TRUE, dependencies = TRUE)
@@ -102,20 +108,20 @@ Have a look at the results:
 topPairs(moranRes) 
 ```
 
-    ##  Modality_X Modality_Y   Ixy_5e.06   Ixy_2e.04    Ixy_0.02 SE.Ixy._5e.06
-    ##        Pcp4   Dopamine  1.6911e-04  1.3134e-04  6.2155e-05    4.4711e-05
-    ##     mt.Atp6  Histidine  5.1749e-05  2.6285e-05  6.8162e-06    1.8255e-05
-    ##        Fth1  Histidine -1.4560e-05 -2.6245e-05 -1.0001e-05    1.8233e-05
-    ##        Pcp4  Histidine  2.9816e-05  1.2368e-05  3.0388e-06    1.8231e-05
-    ##        Fth1 Tocopherol -1.4136e-05 -1.4226e-05 -3.4510e-06    1.8120e-05
-    ##     mt.Atp6    Taurine  1.4864e-06  1.4809e-05  4.8180e-06    1.8120e-05
-    ##  SE.Ixy._2e.04 SE.Ixy._0.02       pVal     pAdj
-    ##     4.1477e-05   2.8766e-05 0.00042165 0.010541
-    ##     7.4558e-06   3.7288e-06 0.00115480 0.014435
-    ##     7.8309e-06   3.3908e-06 0.00192460 0.016038
-    ##     6.8695e-06   3.3904e-06 0.11680000 0.431010
-    ##     7.5655e-06   2.8744e-06 0.13618000 0.431010
-    ##     7.1162e-06   3.1462e-06 0.14621000 0.431010
+    ##  Modality_X Modality_Y  Ixy_5e.06  Ixy_2e.04   Ixy_0.02 SE.Ixy._5e.06
+    ##        Pcp4   Dopamine  1.691e-04  1.313e-04  6.216e-05     4.471e-05
+    ##     mt.Atp6  Histidine  5.175e-05  2.628e-05  6.816e-06     1.826e-05
+    ##        Fth1  Histidine -1.456e-05 -2.624e-05 -1.000e-05     1.823e-05
+    ##        Pcp4  Histidine  2.982e-05  1.237e-05  3.039e-06     1.823e-05
+    ##        Fth1 Tocopherol -1.414e-05 -1.423e-05 -3.451e-06     1.812e-05
+    ##     mt.Atp6    Taurine  1.486e-06  1.481e-05  4.818e-06     1.812e-05
+    ##  SE.Ixy._2e.04 SE.Ixy._0.02      pVal    pAdj
+    ##      4.148e-05    2.877e-05 0.0004217 0.01054
+    ##      7.456e-06    3.729e-06 0.0011550 0.01444
+    ##      7.831e-06    3.391e-06 0.0019250 0.01604
+    ##      6.870e-06    3.390e-06 0.1168000 0.43100
+    ##      7.565e-06    2.874e-06 0.1362000 0.43100
+    ##      7.116e-06    3.146e-06 0.1462000 0.43100
 
 Plot the most significantly spatially associated gene-metabolite pair
 Pcp4–Dopamine:
@@ -186,13 +192,13 @@ multiGAMLmmsRes <- extractResultsMulti(multiGAMLmms, design)
 topPairs(multiGAMLmmsRes, parameter = "Intercept")
 ```
 
-    ##  Modality_X Modality_Y Estimate       SE      pVal    pAdj
-    ##        Fth1       GABA  0.41259 0.102160 0.0099346 0.16170
-    ##       Sparc Tocopherol -0.19695 0.055128 0.0160010 0.16170
-    ##     mt.Atp6       GABA -0.42308 0.124700 0.0194040 0.16170
-    ##       Sparc    Taurine -0.37367 0.120220 0.0266060 0.16629
-    ##        Gnas   Dopamine -0.25795 0.102370 0.0531940 0.22077
-    ##        Gnas Tocopherol  0.20587 0.083767 0.0573990 0.22077
+    ##  Modality_X Modality_Y Estimate      SE     pVal   pAdj
+    ##        Fth1       GABA   0.4126 0.10220 0.009935 0.1617
+    ##       Sparc Tocopherol  -0.1969 0.05513 0.016000 0.1617
+    ##     mt.Atp6       GABA  -0.4231 0.12470 0.019400 0.1617
+    ##       Sparc    Taurine  -0.3737 0.12020 0.026610 0.1663
+    ##        Gnas   Dopamine  -0.2579 0.10240 0.053190 0.2208
+    ##        Gnas Tocopherol   0.2059 0.08377 0.057400 0.2208
 
 No features are significantly associated after multiplicity correction.
 For illustration, we plot the feature pair with the smallest p-values
